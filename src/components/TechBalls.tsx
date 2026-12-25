@@ -383,12 +383,37 @@ export function TechBalls() {
         })}
       </div>
 
-      {/* Interactive Physics Constellation Canvas */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#111116]/85 backdrop-blur-xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.8)]">
+      {/* Mobile-First Touch-Friendly Skill Grid (replaces cramped canvas on phones) */}
+      <div className="grid grid-cols-2 gap-2.5 sm:hidden">
+        {SKILLS.filter((s) => activeCategory === 'All' || s.category === activeCategory).map((s) => (
+          <div
+            key={s.label}
+            className="flex items-center gap-3 rounded-2xl border border-zinc-800 bg-[#14141a]/90 p-3 backdrop-blur-md"
+          >
+            <span
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-display text-xs font-bold"
+              style={{
+                backgroundColor: s.bg,
+                color: s.accent,
+                border: `1px solid ${s.accent}55`,
+              }}
+            >
+              {s.short}
+            </span>
+            <div className="min-w-0">
+              <div className="truncate text-xs font-semibold text-white">{s.label}</div>
+              <div className="truncate font-mono text-[10px] text-zinc-400">{s.category}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Interactive Physics Constellation Canvas (Tablet & Desktop) */}
+      <div className="hidden sm:block relative overflow-hidden rounded-3xl border border-white/12 bg-[#111116]/85 backdrop-blur-xl shadow-[0_24px_70px_-24px_rgba(0,0,0,0.8)]">
         <canvas
           ref={canvasRef}
           aria-label="Interactive physics tech stack spheres — hover, drag, and toss"
-          className="h-[240px] sm:h-[320px] w-full cursor-grab active:cursor-grabbing touch-none"
+          className="h-[320px] w-full cursor-grab active:cursor-grabbing touch-none"
         />
         <span className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
           Drag &amp; Toss · Filter Above

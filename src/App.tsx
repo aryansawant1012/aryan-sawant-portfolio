@@ -125,10 +125,19 @@ export function App() {
     }
   };
 
+  const buildMailto = () => {
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+    );
+    return `mailto:${PORTFOLIO.email}?subject=${subject}&body=${body}`;
+  };
+
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
     setSent(true);
+    window.location.href = buildMailto();
   };
 
   return (
@@ -728,23 +737,32 @@ export function App() {
                   <div className="py-10 text-center">
                     <CheckCircle2 className="h-10 w-10 text-amber-300 mx-auto mb-4" />
                     <h3 className="font-display text-2xl font-bold text-white">
-                      Message received
+                      Opening your email app
                     </h3>
                     <p className="mt-2 text-sm text-zinc-300">
-                      Thanks, {name}. I&apos;ll reply to {email} soon.
+                      Thanks, {name}. Your message is pre-filled for{' '}
+                      <span className="text-amber-300">{PORTFOLIO.email}</span> — just hit Send!
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSent(false);
-                        setName('');
-                        setEmail('');
-                        setMessage('');
-                      }}
-                      className="mt-6 rounded-full border border-white/20 px-5 py-2 text-xs font-mono uppercase tracking-[0.14em] text-white hover:border-[#f59e0b]"
-                    >
-                      Send another
-                    </button>
+                    <div className="mt-6 flex flex-wrap justify-center gap-3">
+                      <a
+                        href={buildMailto()}
+                        className="rounded-full bg-[#f59e0b] px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#0c0c10] hover:bg-white transition"
+                      >
+                        Open Email App
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSent(false);
+                          setName('');
+                          setEmail('');
+                          setMessage('');
+                        }}
+                        className="rounded-full border border-white/20 px-5 py-2 text-xs font-mono uppercase tracking-[0.14em] text-white hover:border-[#f59e0b]"
+                      >
+                        New message
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
