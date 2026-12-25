@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+projects/
+*.log
+*.tsbuildinfo
+*.db
+*.sqlite
+*.pem
+*.key
+credentials.json
+token.json
+.DS_Store
