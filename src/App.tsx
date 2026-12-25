@@ -26,6 +26,7 @@ const SKILLS = [
 const EXPERIENCE = [
   {
     year: '2026',
+    badge: 'Internship',
     title: 'Junior Engineer Intern',
     place: 'VIANKS TECHNOLOGY',
     period: 'May – Jun 2026',
@@ -33,6 +34,7 @@ const EXPERIENCE = [
   },
   {
     year: '2024',
+    badge: 'Internship',
     title: 'Lab Technician / System Support Intern',
     place: 'Parul University — System Support Cell',
     period: 'Jul – Nov 2024',
@@ -40,6 +42,7 @@ const EXPERIENCE = [
   },
   {
     year: '2023–Now',
+    badge: 'Current',
     title: 'BTech in Computer Science & Engineering',
     place: 'Parul University, Gujarat',
     period: 'Semester 7',
@@ -47,6 +50,7 @@ const EXPERIENCE = [
   },
   {
     year: '2022–23',
+    badge: '',
     title: 'HSC (CBSE, 60%) & SSC (Maharashtra, 68%)',
     place: 'Navariman High School · Sacred Heart Convent',
     period: 'Ratnagiri, MH',
@@ -148,7 +152,7 @@ function ProjectCard({
     <div ref={tilt.ref} onMouseMove={tilt.onMove} onMouseLeave={tilt.onLeave} className="tilt-card h-full rounded-xl">
       <article
         onClick={onSelect}
-        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-[#e5e5e0] bg-white transition-colors hover:border-blue-500/50 dark:border-zinc-800 dark:bg-[#18181b] dark:hover:border-blue-500/50"
+        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-zinc-300 border-t-2 border-t-blue-600 bg-white shadow-sm transition-colors hover:border-blue-500 dark:border-zinc-700/80 dark:border-t-blue-500 dark:bg-[#1a1a1f] dark:hover:border-blue-400"
       >
         {previewImg ? (
           <div className="h-44 w-full overflow-hidden border-b border-[#e5e5e0] bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
@@ -221,9 +225,12 @@ function SkillCard({ group, items }: { group: string; items: string[] }) {
       ref={tilt.ref}
       onMouseMove={tilt.onMove}
       onMouseLeave={tilt.onLeave}
-      className="tilt-card rounded-xl border border-[#e5e5e0] bg-white p-5 hover:border-blue-500/40 dark:border-zinc-800 dark:bg-[#18181b] dark:hover:border-blue-500/40"
+      className="tilt-card rounded-xl border border-zinc-300 bg-white p-5 shadow-sm hover:border-blue-500 dark:border-zinc-700/80 dark:bg-[#1a1a1f] dark:hover:border-blue-400"
     >
-      <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-white">{group}</h3>
+      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-white">
+        <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400" />
+        {group}
+      </h3>
       <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
         {items.map((item) => (
           <li key={item}>{item}</li>
@@ -394,8 +401,14 @@ export function App() {
         {/* Projects */}
         <section id="projects" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
           <Reveal className="mb-8">
-            <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Projects</h2>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
+              01 · Featured Work
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Projects
+            </h2>
+            <div className="mt-2 h-1 w-10 rounded-full bg-blue-600 dark:bg-blue-500" />
+            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
               Interactive demos and snapshots from things I&apos;ve built.
             </p>
           </Reveal>
@@ -416,7 +429,13 @@ export function App() {
         {/* Skills */}
         <section id="skills" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
           <Reveal>
-            <h2 className="mb-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Skills</h2>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
+              02 · Stack
+            </p>
+            <h2 className="mb-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Skills
+            </h2>
+            <div className="mb-3 h-1 w-10 rounded-full bg-blue-600 dark:bg-blue-500" />
             <p className="mb-7 text-sm text-zinc-600 dark:text-zinc-400">
               Languages, frameworks, and CS fundamentals I use regularly.
             </p>
@@ -434,20 +453,31 @@ export function App() {
         {/* Experience & Education */}
         <section id="experience" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
           <Reveal>
-            <h2 className="mb-7 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
+              03 · Background
+            </p>
+            <h2 className="mb-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
               Experience &amp; Education
             </h2>
+            <div className="mb-7 h-1 w-10 rounded-full bg-blue-600 dark:bg-blue-500" />
           </Reveal>
 
           <Reveal delay={60}>
-            <div className="divide-y divide-[#e5e5e0] rounded-xl border border-[#e5e5e0] bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#18181b]">
+            <div className="divide-y divide-[#e5e5e0] rounded-xl border border-zinc-300 bg-white shadow-sm dark:divide-zinc-800 dark:border-zinc-700/80 dark:bg-[#1a1a1f]">
               {EXPERIENCE.map((item) => (
-                <div key={`${item.year}-${item.title}`} className="grid grid-cols-1 gap-2 p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/40 md:grid-cols-12 md:gap-4">
-                  <div className="font-mono text-xs font-medium text-blue-600 dark:text-blue-400 md:col-span-2">
+                <div key={`${item.year}-${item.title}`} className="grid grid-cols-1 gap-2 p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50 md:grid-cols-12 md:gap-4">
+                  <div className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 md:col-span-2">
                     {item.year}
                   </div>
                   <div className="md:col-span-4">
-                    <div className="text-sm font-semibold text-zinc-900 dark:text-white">{item.title}</div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold text-zinc-950 dark:text-white">{item.title}</span>
+                      {item.badge && (
+                        <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
                     <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{item.place}</div>
                   </div>
                   <div className="text-sm text-zinc-600 dark:text-zinc-300 md:col-span-4">{item.text}</div>
@@ -463,9 +493,12 @@ export function App() {
         {/* Resume */}
         <section className="border-b border-[#e5e5e0] py-10 dark:border-zinc-800">
           <Reveal>
-            <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#e5e5e0] bg-white p-6 dark:border-zinc-800 dark:bg-[#18181b] sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-300 border-l-4 border-l-blue-600 bg-white p-6 shadow-sm dark:border-zinc-700/80 dark:border-l-blue-500 dark:bg-[#1a1a1f] sm:flex-row sm:items-center">
               <div>
-                <h2 className="text-lg font-semibold text-zinc-950 dark:text-white">Resume</h2>
+                <p className="font-mono text-[10px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1">
+                  04 · Curriculum Vitae
+                </p>
+                <h2 className="text-xl font-bold text-zinc-950 dark:text-white">Resume</h2>
                 <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
                   One-page CV covering education, internships, skills, and projects.
                 </p>
@@ -497,8 +530,14 @@ export function App() {
         <section id="contact" className="grid grid-cols-1 gap-8 py-12 sm:py-14 md:grid-cols-12">
           <Reveal className="space-y-5 md:col-span-5">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Get in touch</h2>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
+                05 · Contact
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                Get in touch
+              </h2>
+              <div className="mt-2 h-1 w-10 rounded-full bg-blue-600 dark:bg-blue-500" />
+              <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Open to internships, full-stack projects, and connecting with people in tech.
               </p>
             </div>
