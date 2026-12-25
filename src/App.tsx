@@ -153,10 +153,10 @@ function ProjectCard({
     <div ref={tilt.ref} onMouseMove={tilt.onMove} onMouseLeave={tilt.onLeave} className="tilt-card h-full rounded-xl">
       <article
         onClick={onSelect}
-        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-zinc-300 border-t-2 border-t-blue-600 bg-white shadow-sm transition-colors hover:border-blue-500 dark:border-[#3B3B5E] dark:border-t-[#D5B0B0] dark:bg-[#252752] dark:hover:border-[#D5B0B0]"
+        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-zinc-300 border-t-2 border-t-blue-600 bg-white shadow-sm transition-colors hover:border-blue-500 dark:border-zinc-700/80 dark:border-t-blue-500 dark:bg-[#1a1a1f] dark:hover:border-blue-400"
       >
         {previewImg ? (
-          <div className="h-44 w-full overflow-hidden border-b border-[#e5e5e0] bg-zinc-100 dark:border-[#3B3B5E] dark:bg-[#1A1D46]">
+          <div className="h-44 w-full overflow-hidden border-b border-[#e5e5e0] bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
             <BoneImage
               src={previewImg}
               alt={`${project.title} preview`}
@@ -164,7 +164,7 @@ function ProjectCard({
             />
           </div>
         ) : (
-          <div className="flex h-44 w-full flex-col justify-between border-b border-[#e5e5e0] bg-gradient-to-br from-[#1A1D46] via-[#262854] to-[#3B3B5E] p-5 text-white dark:border-[#3B3B5E]">
+          <div className="flex h-44 w-full flex-col justify-between border-b border-[#e5e5e0] bg-gradient-to-br from-zinc-900 via-slate-900 to-zinc-800 p-5 text-white dark:border-zinc-800">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] text-zinc-300">3D Web App · 6 Islands</span>
               <Cube3D />
@@ -177,17 +177,17 @@ function ProjectCard({
         )}
 
         <div className="flex flex-1 flex-col p-5">
-          <div className="mb-1 flex items-center justify-between text-xs text-zinc-500 dark:text-[#C4BED0]">
+          <div className="mb-1 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
             <span>{project.category}</span>
             <span className="font-mono">{project.year}</span>
           </div>
-          <h3 className="text-lg font-semibold text-zinc-950 dark:text-[#F4F0EB]">{project.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-[#E5DFD8]">{project.summary}</p>
+          <h3 className="text-lg font-semibold text-zinc-950 dark:text-white">{project.title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{project.summary}</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {project.stack.slice(0, 4).map((tech) => (
               <span
                 key={tech}
-                className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-[#3B3B5E] dark:bg-[#1A1D46]/80 dark:text-[#E5DFD8]"
+                className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-zinc-700/80 dark:bg-zinc-900/70 dark:text-zinc-300"
               >
                 {tech}
               </span>
@@ -202,7 +202,7 @@ function ProjectCard({
                   e.stopPropagation();
                   onDemo();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#D5B0B0] px-3 py-1.5 text-xs font-semibold text-[#1A1D46] transition hover:bg-[#F4F0EB]"
+                className="inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-blue-500"
               >
                 <Play className="h-3 w-3 fill-current" />
                 Open Demo
@@ -214,7 +214,7 @@ function ProjectCard({
                 e.stopPropagation();
                 onSelect();
               }}
-              className="inline-flex items-center gap-1 rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-500 dark:border-[#3B3B5E] dark:text-[#F4F0EB] dark:hover:border-zinc-500"
+              className="inline-flex items-center gap-1 rounded-md border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500"
             >
               Details
               <ArrowUpRight className="h-3 w-3" />
@@ -233,13 +233,13 @@ function SkillCard({ group, items }: { group: string; items: string[] }) {
       ref={tilt.ref}
       onMouseMove={tilt.onMove}
       onMouseLeave={tilt.onLeave}
-      className="tilt-card rounded-xl border border-zinc-300 bg-white p-5 shadow-sm hover:border-blue-500 dark:border-[#3B3B5E] dark:bg-[#252752] dark:hover:border-[#D5B0B0]"
+      className="tilt-card rounded-xl border border-zinc-300 bg-white p-5 shadow-sm hover:border-blue-500 dark:border-zinc-700/80 dark:bg-[#1a1a1f] dark:hover:border-blue-400"
     >
-      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-[#F4F0EB]">
-        <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-[#D5B0B0]" />
+      <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-950 dark:text-white">
+        <span className="h-2 w-2 rounded-full bg-blue-600 dark:bg-blue-400" />
         {group}
       </h3>
-      <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-[#E5DFD8]">
+      <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -320,27 +320,27 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#fafaf8] text-[#18181b] transition-colors duration-300 dark:bg-[#1A1D46] dark:text-[#F4F0EB]">
+    <div className="min-h-screen w-full bg-[#fafaf8] text-[#18181b] transition-colors duration-300 dark:bg-[#111113] dark:text-[#fafafa]">
       {/* Scroll progress hairline */}
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-[2px] pointer-events-none">
         <div
-          className="h-full bg-blue-600 transition-[width] duration-100 dark:bg-[#D5B0B0]"
+          className="h-full bg-blue-600 transition-[width] duration-100 dark:bg-blue-500"
           style={{ width: `${scrollPct}%` }}
         />
       </div>
 
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-[#e5e5e0] bg-[#fafaf8]/90 backdrop-blur-md transition-colors duration-300 dark:border-[#3B3B5E] dark:bg-[#1A1D46]/90">
+      <header className="sticky top-0 z-40 border-b border-[#e5e5e0] bg-[#fafaf8]/90 backdrop-blur-md transition-colors duration-300 dark:border-zinc-800 dark:bg-[#111113]/90">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
-          <a href="#top" className="shrink-0 text-sm sm:text-base font-semibold tracking-tight text-zinc-900 dark:text-[#F4F0EB]">
+          <a href="#top" className="shrink-0 text-sm sm:text-base font-semibold tracking-tight text-zinc-900 dark:text-white">
             Aryan Sawant
           </a>
 
-          <nav className="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm text-zinc-600 dark:text-[#C4BED0]">
+          <nav className="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
             <a
               href="#projects"
               className={`transition hover:text-zinc-950 dark:hover:text-white ${
-                activeNav === 'projects' ? 'font-medium text-blue-600 dark:text-[#D5B0B0]' : ''
+                activeNav === 'projects' ? 'font-medium text-blue-600 dark:text-blue-400' : ''
               }`}
             >
               Projects
@@ -348,7 +348,7 @@ export function App() {
             <a
               href="#skills"
               className={`transition hover:text-zinc-950 dark:hover:text-white ${
-                activeNav === 'skills' ? 'font-medium text-blue-600 dark:text-[#D5B0B0]' : ''
+                activeNav === 'skills' ? 'font-medium text-blue-600 dark:text-blue-400' : ''
               }`}
             >
               Skills
@@ -362,8 +362,8 @@ export function App() {
             </button>
             <a
               href="#contact"
-              className={`hidden sm:inline font-medium transition hover:text-blue-600 dark:hover:text-[#D5B0B0] ${
-                activeNav === 'contact' ? 'text-blue-600 dark:text-[#D5B0B0]' : 'text-zinc-900 dark:text-[#F4F0EB]'
+              className={`hidden sm:inline font-medium transition hover:text-blue-600 dark:hover:text-blue-400 ${
+                activeNav === 'contact' ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-900 dark:text-white'
               }`}
             >
               Contact
@@ -372,7 +372,7 @@ export function App() {
               type="button"
               onClick={() => setDark((d) => !d)}
               aria-label="Toggle dark mode"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 transition hover:border-zinc-500 dark:border-[#3B3B5E] dark:text-[#F4F0EB] dark:hover:border-zinc-500"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 transition hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500"
             >
               {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
@@ -382,18 +382,18 @@ export function App() {
 
       <main id="top" className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* Hero */}
-        <section className="grid grid-cols-1 items-center gap-8 border-b border-[#e5e5e0] py-12 sm:py-16 dark:border-[#3B3B5E] md:grid-cols-12">
+        <section className="grid grid-cols-1 items-center gap-8 border-b border-[#e5e5e0] py-12 sm:py-16 dark:border-zinc-800 md:grid-cols-12">
           <Reveal className="space-y-5 md:col-span-8">
             <div className="flex items-center gap-3">
               <Cube3D />
-              <p className="font-mono text-xs text-blue-600 dark:text-[#D5B0B0]">
+              <p className="font-mono text-xs text-blue-600 dark:text-blue-400">
                 BTech CSE (Sem 7) · Parul University, Gujarat
               </p>
             </div>
-            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-zinc-950 dark:text-[#F4F0EB] sm:text-5xl">
+            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-zinc-950 dark:text-white sm:text-5xl">
               Hi, I&apos;m Aryan. I build web apps and desktop tools.
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-zinc-600 dark:text-[#E5DFD8]">
+            <p className="max-w-xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300">
               I&apos;m a Computer Science student from Ratnagiri working mostly with
               React, Node.js, Angular, MongoDB, and Python. I like building practical
               projects from scratch and I&apos;m planning to pursue higher studies in Japan.
@@ -401,14 +401,14 @@ export function App() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-[#F4F0EB] dark:text-[#1A1D46] dark:hover:bg-[#D5B0B0]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
                 See my projects
               </a>
               <button
                 type="button"
                 onClick={() => setResumeOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:-translate-y-0.5 hover:border-zinc-500 dark:border-[#3B3B5E] dark:bg-[#252752] dark:text-zinc-100 dark:hover:border-zinc-500"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:-translate-y-0.5 hover:border-zinc-500 dark:border-zinc-700 dark:bg-[#18181b] dark:text-zinc-100 dark:hover:border-zinc-500"
               >
                 <FileText className="h-4 w-4" />
                 View resume
@@ -416,7 +416,7 @@ export function App() {
               <button
                 type="button"
                 onClick={copyEmail}
-                className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2.5 text-sm text-zinc-600 transition hover:text-zinc-950 dark:text-[#C4BED0] dark:hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg px-2 py-2.5 text-sm text-zinc-600 transition hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
               >
                 {copiedEmail ? (
                   <>
@@ -431,12 +431,12 @@ export function App() {
                 )}
               </button>
             </div>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono text-[11px] text-zinc-500 dark:text-[#C4BED0]">
-              <span><strong className="text-zinc-900 dark:text-[#F4F0EB]">3</strong> Live Demos</span>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span><strong className="text-zinc-900 dark:text-white">3</strong> Live Demos</span>
               <span>·</span>
-              <span><strong className="text-zinc-900 dark:text-[#F4F0EB]">2</strong> Internships</span>
+              <span><strong className="text-zinc-900 dark:text-white">2</strong> Internships</span>
               <span>·</span>
-              <span><strong className="text-zinc-900 dark:text-[#F4F0EB]">Sem 7</strong> BTech CSE</span>
+              <span><strong className="text-zinc-900 dark:text-white">Sem 7</strong> BTech CSE</span>
             </div>
           </Reveal>
 
@@ -446,7 +446,7 @@ export function App() {
               ref={avatarTilt.ref}
               onMouseMove={avatarTilt.onMove}
               onMouseLeave={avatarTilt.onLeave}
-              className="tilt-card rounded-2xl border border-[#e5e5e0] bg-[#18181b] p-1 dark:border-[#3B3B5E]"
+              className="tilt-card rounded-2xl border border-[#e5e5e0] bg-[#18181b] p-1 dark:border-zinc-800"
             >
               <div className="relative h-56 w-56 overflow-hidden rounded-xl sm:h-64 sm:w-64">
                 {!avatarLoaded && <div className="bone absolute inset-0" />}
@@ -464,16 +464,16 @@ export function App() {
         </section>
 
         {/* Projects */}
-        <section id="projects" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-[#3B3B5E]">
+        <section id="projects" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
           <Reveal className="mb-8">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-[#D5B0B0] mb-1.5">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
               01 · Featured Work
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-[#F4F0EB]">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
               Projects
             </h2>
-            <div className="mt-2 h-1 w-10 rounded-full bg-blue-600 dark:bg-[#D5B0B0]" />
-            <p className="mt-3 text-sm text-zinc-600 dark:text-[#C4BED0]">
+            <div className="mt-2 h-1 w-10 rounded-full bg-blue-600 dark:bg-blue-500" />
+            <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
               Interactive demos and snapshots from things I&apos;ve built.
             </p>
           </Reveal>
@@ -492,16 +492,16 @@ export function App() {
         </section>
 
         {/* Skills */}
-        <section id="skills" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-[#3B3B5E]">
+        <section id="skills" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
           <Reveal>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-[#D5B0B0] mb-1.5">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
               02 · Stack
             </p>
-            <h2 className="mb-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-[#F4F0EB]">
+            <h2 className="mb-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
               Skills
             </h2>
-            <div className="mb-3 h-1 w-10 rounded-full bg-blue-600 dark:bg-[#D5B0B0]" />
-            <p className="mb-7 text-sm text-zinc-600 dark:text-[#C4BED0]">
+            <div className="mb-3 h-1 w-10 rounded-full bg-blue-600 dark:bg-blue-500" />
+            <p className="mb-7 text-sm text-zinc-600 dark:text-zinc-400">
               Languages, frameworks, and CS fundamentals I use regularly.
             </p>
           </Reveal>
@@ -516,37 +516,37 @@ export function App() {
         </section>
 
         {/* Experience & Education */}
-        <section id="experience" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-[#3B3B5E]">
+        <section id="experience" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
           <Reveal>
-            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-[#D5B0B0] mb-1.5">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
               03 · Background
             </p>
-            <h2 className="mb-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-[#F4F0EB]">
+            <h2 className="mb-2 text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
               Experience &amp; Education
             </h2>
-            <div className="mb-7 h-1 w-10 rounded-full bg-blue-600 dark:bg-[#D5B0B0]" />
+            <div className="mb-7 h-1 w-10 rounded-full bg-blue-600 dark:bg-blue-500" />
           </Reveal>
 
           <Reveal delay={60}>
-            <div className="divide-y divide-[#e5e5e0] rounded-xl border border-zinc-300 bg-white shadow-sm dark:divide-[#3B3B5E] dark:border-[#3B3B5E] dark:bg-[#252752]">
+            <div className="divide-y divide-[#e5e5e0] rounded-xl border border-zinc-300 bg-white shadow-sm dark:divide-zinc-800 dark:border-zinc-700/80 dark:bg-[#1a1a1f]">
               {EXPERIENCE.map((item) => (
-                <div key={`${item.year}-${item.title}`} className="grid grid-cols-1 gap-2 p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-[#3B3B5E]/50 md:grid-cols-12 md:gap-4">
-                  <div className="font-mono text-xs font-semibold text-blue-600 dark:text-[#D5B0B0] md:col-span-2">
+                <div key={`${item.year}-${item.title}`} className="grid grid-cols-1 gap-2 p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/50 md:grid-cols-12 md:gap-4">
+                  <div className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400 md:col-span-2">
                     {item.year}
                   </div>
                   <div className="md:col-span-4">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-zinc-950 dark:text-[#F4F0EB]">{item.title}</span>
+                      <span className="text-sm font-semibold text-zinc-950 dark:text-white">{item.title}</span>
                       {item.badge && (
-                        <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-blue-700 dark:bg-[#D5B0B0]/15 dark:text-[#D5B0B0]">
+                        <span className="rounded bg-blue-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
                           {item.badge}
                         </span>
                       )}
                     </div>
-                    <div className="mt-0.5 text-xs text-zinc-500 dark:text-[#C4BED0]">{item.place}</div>
+                    <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{item.place}</div>
                   </div>
-                  <div className="text-sm text-zinc-600 dark:text-[#E5DFD8] md:col-span-4">{item.text}</div>
-                  <div className="font-mono text-xs text-zinc-500 dark:text-[#C4BED0] md:col-span-2 md:text-right">
+                  <div className="text-sm text-zinc-600 dark:text-zinc-300 md:col-span-4">{item.text}</div>
+                  <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400 md:col-span-2 md:text-right">
                     {item.period}
                   </div>
                 </div>
@@ -556,15 +556,15 @@ export function App() {
         </section>
 
         {/* Resume */}
-        <section className="border-b border-[#e5e5e0] py-10 dark:border-[#3B3B5E]">
+        <section className="border-b border-[#e5e5e0] py-10 dark:border-zinc-800">
           <Reveal>
-            <div className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-300 border-l-4 border-l-blue-600 bg-white p-6 shadow-sm dark:border-[#3B3B5E] dark:border-l-[#D5B0B0] dark:bg-[#252752] sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 rounded-xl border border-zinc-300 border-l-4 border-l-blue-600 bg-white p-6 shadow-sm dark:border-zinc-700/80 dark:border-l-blue-500 dark:bg-[#1a1a1f] sm:flex-row sm:items-center">
               <div>
-                <p className="font-mono text-[10px] font-medium uppercase tracking-widest text-blue-600 dark:text-[#D5B0B0] mb-1">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1">
                   04 · Curriculum Vitae
                 </p>
-                <h2 className="text-xl font-bold text-zinc-950 dark:text-[#F4F0EB]">Resume</h2>
-                <p className="mt-0.5 text-sm text-zinc-600 dark:text-[#C4BED0]">
+                <h2 className="text-xl font-bold text-zinc-950 dark:text-white">Resume</h2>
+                <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
                   One-page CV covering education, internships, skills, and projects.
                 </p>
               </div>
@@ -572,7 +572,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setResumeOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-[#F4F0EB] dark:text-[#1A1D46] dark:hover:bg-[#D5B0B0]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                 >
                   <FileText className="h-4 w-4" />
                   Open Resume
@@ -581,7 +581,7 @@ export function App() {
                   href="/resume.html"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:-translate-y-0.5 hover:border-zinc-500 dark:border-[#3B3B5E] dark:text-[#F4F0EB] dark:hover:border-zinc-500"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:-translate-y-0.5 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500"
                 >
                   <Printer className="h-4 w-4" />
                   Print / Save PDF
@@ -595,28 +595,28 @@ export function App() {
         <section id="contact" className="grid grid-cols-1 gap-8 py-12 sm:py-14 md:grid-cols-12">
           <Reveal className="space-y-5 md:col-span-5">
             <div>
-              <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-[#D5B0B0] mb-1.5">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-1.5">
                 05 · Contact
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-[#F4F0EB]">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white">
                 Get in touch
               </h2>
-              <div className="mt-2 h-1 w-10 rounded-full bg-blue-600 dark:bg-[#D5B0B0]" />
-              <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-[#C4BED0]">
+              <div className="mt-2 h-1 w-10 rounded-full bg-blue-600 dark:bg-blue-500" />
+              <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Open to internships, full-stack projects, and connecting with people in tech.
               </p>
             </div>
 
             <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-2.5 text-zinc-700 dark:text-[#E5DFD8]">
+              <div className="flex items-center gap-2.5 text-zinc-700 dark:text-zinc-300">
                 <Mail className="h-4 w-4 text-zinc-500" />
-                <button type="button" onClick={copyEmail} className="transition hover:text-blue-600 dark:hover:text-[#D5B0B0]">
+                <button type="button" onClick={copyEmail} className="transition hover:text-blue-600 dark:hover:text-blue-400">
                   {PORTFOLIO.email}
                 </button>
               </div>
-              <div className="flex items-center gap-2.5 text-zinc-700 dark:text-[#E5DFD8]">
+              <div className="flex items-center gap-2.5 text-zinc-700 dark:text-zinc-300">
                 <Phone className="h-4 w-4 text-zinc-500" />
-                <a href={`tel:${PORTFOLIO.phone.replace(/\s+/g, '')}`} className="transition hover:text-blue-600 dark:hover:text-[#D5B0B0]">
+                <a href={`tel:${PORTFOLIO.phone.replace(/\s+/g, '')}`} className="transition hover:text-blue-600 dark:hover:text-blue-400">
                   {PORTFOLIO.phone}
                 </a>
               </div>
@@ -624,14 +624,14 @@ export function App() {
           </Reveal>
 
           <Reveal delay={80} className="md:col-span-7">
-            <div className="rounded-xl border border-[#e5e5e0] bg-white p-6 dark:border-[#3B3B5E] dark:bg-[#252752]">
+            <div className="rounded-xl border border-[#e5e5e0] bg-white p-6 dark:border-zinc-800 dark:bg-[#18181b]">
               {sent ? (
                 <div className="space-y-3 py-6 text-center">
-                  <div className="text-base font-semibold text-zinc-950 dark:text-[#F4F0EB]">
+                  <div className="text-base font-semibold text-zinc-950 dark:text-white">
                     Your email draft is ready
                   </div>
-                  <p className="text-sm text-zinc-600 dark:text-[#E5DFD8]">
-                    Pre-filled for <span className="font-medium text-zinc-900 dark:text-[#F4F0EB]">{PORTFOLIO.email}</span>.
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">
+                    Pre-filled for <span className="font-medium text-zinc-900 dark:text-white">{PORTFOLIO.email}</span>.
                     If your email app didn&apos;t open automatically, click below.
                   </p>
                   <div className="flex flex-wrap justify-center gap-2 pt-2">
@@ -649,7 +649,7 @@ export function App() {
                         setEmail('');
                         setMessage('');
                       }}
-                      className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:border-zinc-500 dark:border-[#3B3B5E] dark:text-[#F4F0EB]"
+                      className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200"
                     >
                       Write another
                     </button>
@@ -659,42 +659,42 @@ export function App() {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <label className="block">
-                      <span className="mb-1 block text-xs font-medium text-zinc-700 dark:text-[#E5DFD8]">Name</span>
+                      <span className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">Name</span>
                       <input
                         type="text"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-blue-600 dark:border-[#3B3B5E] dark:bg-[#1A1D46] dark:text-[#F4F0EB] dark:focus:border-[#D5B0B0]"
+                        className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:focus:border-blue-400"
                       />
                     </label>
                     <label className="block">
-                      <span className="mb-1 block text-xs font-medium text-zinc-700 dark:text-[#E5DFD8]">Email</span>
+                      <span className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">Email</span>
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-blue-600 dark:border-[#3B3B5E] dark:bg-[#1A1D46] dark:text-[#F4F0EB] dark:focus:border-[#D5B0B0]"
+                        className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:focus:border-blue-400"
                       />
                     </label>
                   </div>
                   <label className="block">
-                    <span className="mb-1 block text-xs font-medium text-zinc-700 dark:text-[#E5DFD8]">Message</span>
+                    <span className="mb-1 block text-xs font-medium text-zinc-700 dark:text-zinc-300">Message</span>
                     <textarea
                       required
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Write your message here..."
-                      className="w-full resize-none rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-blue-600 dark:border-[#3B3B5E] dark:bg-[#1A1D46] dark:text-[#F4F0EB] dark:focus:border-[#D5B0B0]"
+                      className="w-full resize-none rounded-lg border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:focus:border-blue-400"
                     />
                   </label>
                   <button
                     type="submit"
-                    className="rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-[#F4F0EB] dark:text-[#1A1D46] dark:hover:bg-[#D5B0B0]"
+                    className="rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                   >
                     Send Message
                   </button>
@@ -705,8 +705,8 @@ export function App() {
         </section>
       </main>
 
-      <footer className="border-t border-[#e5e5e0] py-6 dark:border-[#3B3B5E]">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-zinc-500 sm:px-6 dark:text-[#C4BED0]">
+      <footer className="border-t border-[#e5e5e0] py-6 dark:border-zinc-800">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-zinc-500 sm:px-6 dark:text-zinc-400">
           <span>Aryan Sawant · Ratnagiri, Maharashtra</span>
           <span>2026</span>
         </div>
@@ -728,7 +728,7 @@ export function App() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
-        className={`fixed bottom-5 right-5 z-30 inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white/95 px-3.5 py-2 font-mono text-[11px] text-zinc-800 shadow-md backdrop-blur-md transition-all duration-300 hover:border-blue-500 hover:text-blue-600 dark:border-[#3B3B5E] dark:bg-[#252752]/95 dark:text-[#F4F0EB] dark:hover:border-[#D5B0B0] dark:hover:text-[#D5B0B0] ${
+        className={`fixed bottom-5 right-5 z-30 inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white/95 px-3.5 py-2 font-mono text-[11px] text-zinc-800 shadow-md backdrop-blur-md transition-all duration-300 hover:border-blue-500 hover:text-blue-600 dark:border-zinc-700 dark:bg-[#1a1a1f]/95 dark:text-zinc-200 dark:hover:border-blue-400 dark:hover:text-blue-400 ${
           showTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
         }`}
       >
