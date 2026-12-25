@@ -23,43 +23,29 @@ export function DemoModal({ project, onClose }: DemoModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-3 sm:p-6 backdrop-blur-md"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 p-2 sm:p-5"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label={`Live demo of ${project.title}`}
+      aria-label={`Demo of ${project.title}`}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full max-h-[92vh] w-full max-w-7xl flex-col overflow-hidden rounded-3xl border border-zinc-800/80 bg-[#080d18] shadow-2xl"
+        className="flex h-full max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl border border-[#e5e5e0] bg-white shadow-2xl"
       >
-        {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-zinc-900/90 px-4 sm:px-6 py-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                <h3 className="font-display text-sm sm:text-base font-bold text-white truncate">
-                  {project.title}
-                </h3>
-                <span className="hidden sm:inline rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-amber-300">
-                  Live Demo
-                </span>
-              </div>
-              {project.demoNote && (
-                <p className="text-[11px] text-zinc-400 truncate max-w-xl">
-                  {project.demoNote}
-                </p>
-              )}
-            </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5e5e0] bg-[#fafaf8] px-4 py-3">
+          <div className="min-w-0">
+            <h3 className="text-sm font-semibold text-zinc-950 truncate">{project.title}</h3>
+            {project.demoNote && (
+              <p className="text-xs text-zinc-500 truncate max-w-xl">{project.demoNote}</p>
+            )}
           </div>
-
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setReloadKey((k) => k + 1)}
               title="Reload demo"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-zinc-800 text-zinc-200 transition hover:border-amber-400 hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-300 bg-white text-zinc-700 hover:border-zinc-500"
             >
               <RefreshCw className="h-3.5 w-3.5" />
             </button>
@@ -67,28 +53,27 @@ export function DemoModal({ project, onClose }: DemoModalProps) {
               href={project.demoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-800 px-3.5 py-2 text-xs font-medium text-zinc-100 transition hover:border-amber-400 hover:text-white"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-3 text-xs font-medium text-zinc-800 hover:border-zinc-500"
             >
               <ExternalLink className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Open Full Tab</span>
+              <span className="hidden sm:inline">Open Tab</span>
             </a>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close live demo"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-800 bg-zinc-800 text-zinc-200 transition hover:bg-amber-400 hover:text-slate-950 hover:border-amber-400"
+              aria-label="Close demo"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-900 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        {/* Embedded working project */}
-        <div className="relative flex-1 bg-[#050914]">
+        <div className="relative flex-1 bg-zinc-950">
           <iframe
             key={`${project.id}-${reloadKey}`}
             src={project.demoUrl}
-            title={`${project.title} interactive demo`}
+            title={`${project.title} demo`}
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             className="h-full w-full border-0"
             allow="fullscreen"
