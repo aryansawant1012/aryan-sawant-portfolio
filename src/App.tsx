@@ -451,10 +451,10 @@ export function App() {
               <div className="relative h-56 w-56 overflow-hidden rounded-xl sm:h-64 sm:w-64">
                 {!avatarLoaded && <div className="bone absolute inset-0" />}
                 <img
-                  src="/avatar.jpg?v=aryan3d"
-                  alt="Aryan Sawant avatar"
+                  src="/aryan.jpg"
+                  alt="Aryan Sawant"
                   onLoad={() => setAvatarLoaded(true)}
-                  className={`h-full w-full object-cover object-[50%_20%] transition-opacity duration-500 ${
+                  className={`h-full w-full object-cover object-[50%_22%] transition-opacity duration-500 ${
                     avatarLoaded ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
