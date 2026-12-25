@@ -159,9 +159,10 @@ export const PORTFOLIO = {
       gradient: 'from-indigo-500/25 via-cyan-500/15 to-blue-500/20',
       demoUrl: '/demos/starlight/index.html',
       demoLabel: 'Launch HUD Demo',
-      demoNote: 'Interactive Starlight 05 Blue Glass HUD simulation with switchable core visuals (no microphone required).',
+      demoNote: 'Interactive Starlight 5.5 HUD simulation with live timer, routines, animated core, system monitor & command bar.',
       runCommand: 'cd "projects/Starlight-Windows-v5" && Start.bat',
       screenshots: [
+        { src: '/demos/starlight/starlight_hud.jpg', caption: 'Starlight 5.5 3D HUD' },
         { src: '/demos/starlight/core400.png', caption: 'Blue Glass HUD Core' },
         { src: '/demos/starlight/core_starlight.png', caption: 'Starlight Orbit Core' },
         { src: '/demos/starlight/core_amber.png', caption: 'Amber Energy Core' },
