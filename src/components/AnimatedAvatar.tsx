@@ -81,7 +81,7 @@ export function AnimatedAvatar() {
     <div
       ref={stageRef}
       aria-hidden="true"
-      className="fixed left-1/2 top-1/2 z-[2] pointer-events-none select-none will-change-transform"
+      className="hidden md:block fixed left-1/2 top-1/2 z-[2] pointer-events-none select-none will-change-transform"
       style={{ transform: 'translate3d(-50%, -50%, 0)' }}
     >
       {/* Pure floating avatar — NO card, NO rings, NO border */}

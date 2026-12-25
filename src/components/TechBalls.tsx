@@ -388,7 +388,7 @@ export function TechBalls() {
         <canvas
           ref={canvasRef}
           aria-label="Interactive physics tech stack spheres — hover, drag, and toss"
-          className="h-[270px] sm:h-[320px] w-full cursor-grab active:cursor-grabbing touch-none"
+          className="h-[240px] sm:h-[320px] w-full cursor-grab active:cursor-grabbing touch-none"
         />
         <span className="pointer-events-none absolute bottom-3 right-4 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-400">
           Drag &amp; Toss · Filter Above

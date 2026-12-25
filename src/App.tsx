@@ -157,10 +157,10 @@ export function App() {
       />
 
       {/* Minimal Top Navigation Bar (MoncyDev signature) */}
-      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-6 sm:px-10 lg:px-14 py-6 bg-gradient-to-b from-[#0c0c10]/90 via-[#0c0c10]/45 to-transparent">
+      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 px-4 sm:px-10 lg:px-14 py-4 sm:py-6 bg-gradient-to-b from-[#0c0c10]/95 via-[#0c0c10]/65 to-transparent">
         <a
           href="#home"
-          className="font-display text-lg font-bold tracking-[0.14em] text-white hover:text-[#f59e0b] transition"
+          className="shrink-0 font-display text-base sm:text-lg font-bold tracking-[0.14em] text-white hover:text-[#f59e0b] transition"
         >
           AS<span className="text-[#f59e0b]">.</span>
         </a>
@@ -179,7 +179,7 @@ export function App() {
           )}
         </button>
 
-        <nav className="flex items-center gap-4 sm:gap-7 font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em]">
+        <nav className="flex items-center gap-3 sm:gap-7 font-mono text-[10px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.18em]">
           <a
             href="#about"
             className={`transition ${
@@ -246,20 +246,35 @@ export function App() {
         {/* 1. HERO — Iconic Split Typography Framing the Centered 3D Bot */}
         <section
           id="home"
-          className="relative flex min-h-screen w-full flex-col justify-between px-6 sm:px-12 lg:px-20 pt-28 pb-12"
+          className="relative flex min-h-screen w-full flex-col justify-between px-5 sm:px-12 lg:px-20 pt-20 sm:pt-28 pb-10 sm:pb-12"
         >
-          <div className="my-auto grid grid-cols-1 md:grid-cols-12 items-center gap-8 md:gap-4">
+          {/* Mobile-only centered avatar (prevents overlapping text on phones) */}
+          <div className="md:hidden flex justify-center -mb-2">
+            <img
+              src="/avatar.jpg?v=aryan3d"
+              alt="Aryan Sawant 3D animated avatar"
+              className="h-60 w-auto object-contain mix-blend-lighten"
+              style={{
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 68% 72% at 50% 45%, #000 54%, rgba(0,0,0,0.82) 70%, transparent 94%)',
+                maskImage:
+                  'radial-gradient(ellipse 68% 72% at 50% 45%, #000 54%, rgba(0,0,0,0.82) 70%, transparent 94%)',
+              }}
+            />
+          </div>
+
+          <div className="my-auto grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-4">
             {/* Left Side */}
-            <div className="md:col-span-5 text-left">
-              <p className="font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-[#f59e0b] mb-3">
+            <div className="md:col-span-5 text-center md:text-left">
+              <p className="font-mono text-[11px] sm:text-sm tracking-[0.2em] uppercase text-[#f59e0b] mb-2 sm:mb-3">
                 Hello! I&apos;m
               </p>
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-[4.8rem] font-bold leading-[0.95] tracking-[-0.03em] text-white uppercase">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.8rem] font-bold leading-[0.96] tracking-[-0.03em] text-white uppercase">
                 Aryan
                 <br />
                 Sawant
               </h1>
-              <p className="mt-5 max-w-xs text-sm text-zinc-300 leading-relaxed">
+              <p className="mt-4 sm:mt-5 mx-auto md:mx-0 max-w-xs text-sm text-zinc-300 leading-relaxed">
                 BTech CSE (Sem 7) · Parul University, Gujarat. Building full-stack apps,
                 3D web experiences &amp; desktop AI assistants.
               </p>
@@ -269,16 +284,16 @@ export function App() {
             <div className="hidden md:block md:col-span-2" aria-hidden="true" />
 
             {/* Right Side */}
-            <div className="md:col-span-5 md:text-right">
-              <p className="font-mono text-xs sm:text-sm tracking-[0.2em] uppercase text-zinc-300 mb-3">
+            <div className="md:col-span-5 text-center md:text-right">
+              <p className="font-mono text-[11px] sm:text-sm tracking-[0.2em] uppercase text-zinc-300 mb-2 sm:mb-3">
                 A Creative
               </p>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-bold leading-[0.98] tracking-[-0.03em] uppercase">
+              <h2 className="font-display text-3xl sm:text-5xl lg:text-[4rem] font-bold leading-[0.98] tracking-[-0.03em] uppercase">
                 <span className="text-[#f59e0b]">Developer</span>
                 <br />
                 <span className="text-white">&amp; Researcher</span>
               </h2>
-              <div className="mt-6 flex flex-wrap md:justify-end gap-3">
+              <div className="mt-5 sm:mt-6 flex flex-wrap justify-center md:justify-end gap-3">
                 <a
                   href="#work"
                   className="inline-flex items-center gap-2 rounded-full bg-[#f59e0b] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#0c0c10] transition hover:bg-white"
