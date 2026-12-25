@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
 import {
+  ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
@@ -182,9 +183,16 @@ function ProjectCard({
           </div>
           <h3 className="text-lg font-semibold text-zinc-950 dark:text-white">{project.title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">{project.summary}</p>
-          <p className="mt-3 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-            {project.stack.slice(0, 4).join(' · ')}
-          </p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {project.stack.slice(0, 4).map((tech) => (
+              <span
+                key={tech}
+                className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-zinc-700/80 dark:bg-zinc-900/70 dark:text-zinc-300"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
 
           <div className="mt-auto flex items-center gap-2 pt-5">
             {project.demoUrl && (
@@ -247,6 +255,9 @@ export function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [avatarLoaded, setAvatarLoaded] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+  const [showTop, setShowTop] = useState(false);
+  const [activeNav, setActiveNav] = useState('');
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -258,6 +269,30 @@ export function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
   }, [dark]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      setScrollPct(Math.min(100, Math.max(0, (y / max) * 100)));
+      setShowTop(y > 420);
+
+      const mid = y + window.innerHeight * 0.35;
+      const ids = ['contact', 'experience', 'skills', 'projects'];
+      let current = '';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && mid >= el.offsetTop) {
+          current = id;
+          break;
+        }
+      }
+      setActiveNav(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const copyEmail = async () => {
     try {
@@ -286,6 +321,14 @@ export function App() {
 
   return (
     <div className="min-h-screen w-full bg-[#fafaf8] text-[#18181b] transition-colors duration-300 dark:bg-[#111113] dark:text-[#fafafa]">
+      {/* Scroll progress hairline */}
+      <div aria-hidden="true" className="fixed inset-x-0 top-0 z-50 h-[2px] pointer-events-none">
+        <div
+          className="h-full bg-blue-600 transition-[width] duration-100 dark:bg-blue-500"
+          style={{ width: `${scrollPct}%` }}
+        />
+      </div>
+
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-[#e5e5e0] bg-[#fafaf8]/90 backdrop-blur-md transition-colors duration-300 dark:border-zinc-800 dark:bg-[#111113]/90">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
@@ -294,10 +337,20 @@ export function App() {
           </a>
 
           <nav className="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
-            <a href="#projects" className="transition hover:text-zinc-950 dark:hover:text-white">
+            <a
+              href="#projects"
+              className={`transition hover:text-zinc-950 dark:hover:text-white ${
+                activeNav === 'projects' ? 'font-medium text-blue-600 dark:text-blue-400' : ''
+              }`}
+            >
               Projects
             </a>
-            <a href="#skills" className="transition hover:text-zinc-950 dark:hover:text-white">
+            <a
+              href="#skills"
+              className={`transition hover:text-zinc-950 dark:hover:text-white ${
+                activeNav === 'skills' ? 'font-medium text-blue-600 dark:text-blue-400' : ''
+              }`}
+            >
               Skills
             </a>
             <button
@@ -307,7 +360,12 @@ export function App() {
             >
               Resume
             </button>
-            <a href="#contact" className="hidden sm:inline font-medium text-zinc-900 transition hover:text-blue-600 dark:text-white dark:hover:text-blue-400">
+            <a
+              href="#contact"
+              className={`hidden sm:inline font-medium transition hover:text-blue-600 dark:hover:text-blue-400 ${
+                activeNav === 'contact' ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-900 dark:text-white'
+              }`}
+            >
               Contact
             </a>
             <button
@@ -372,6 +430,13 @@ export function App() {
                   </>
                 )}
               </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
+              <span><strong className="text-zinc-900 dark:text-white">3</strong> Live Demos</span>
+              <span>·</span>
+              <span><strong className="text-zinc-900 dark:text-white">2</strong> Internships</span>
+              <span>·</span>
+              <span><strong className="text-zinc-900 dark:text-white">Sem 7</strong> BTech CSE</span>
             </div>
           </Reveal>
 
@@ -657,6 +722,19 @@ export function App() {
       />
       <DemoModal project={demoProject} onClose={() => setDemoProject(null)} />
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+
+      {/* Back to top pill */}
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to top"
+        className={`fixed bottom-5 right-5 z-30 inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white/95 px-3.5 py-2 font-mono text-[11px] text-zinc-800 shadow-md backdrop-blur-md transition-all duration-300 hover:border-blue-500 hover:text-blue-600 dark:border-zinc-700 dark:bg-[#1a1a1f]/95 dark:text-zinc-200 dark:hover:border-blue-400 dark:hover:text-blue-400 ${
+          showTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3 pointer-events-none'
+        }`}
+      >
+        <ArrowUp className="h-3.5 w-3.5" />
+        Top
+      </button>
     </div>
   );
 }
