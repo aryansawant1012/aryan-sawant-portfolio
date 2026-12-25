@@ -9,6 +9,11 @@ interface DemoModalProps {
 
 export function DemoModal({ project, onClose }: DemoModalProps) {
   const [reloadKey, setReloadKey] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setLoaded(false);
+  }, [project, reloadKey]);
 
   useEffect(() => {
     if (!project) return;
@@ -70,10 +75,22 @@ export function DemoModal({ project, onClose }: DemoModalProps) {
         </div>
 
         <div className="relative flex-1 bg-zinc-950">
+          {!loaded && (
+            <div className="absolute inset-0 z-10 flex flex-col gap-4 p-6 bg-[#111113]">
+              <div className="bone h-8 w-48 rounded-lg" />
+              <div className="grid grid-cols-3 gap-4 flex-1">
+                <div className="bone rounded-xl" />
+                <div className="bone rounded-xl" />
+                <div className="bone rounded-xl" />
+              </div>
+              <div className="bone h-12 w-full rounded-lg" />
+            </div>
+          )}
           <iframe
             key={`${project.id}-${reloadKey}`}
             src={project.demoUrl}
             title={`${project.title} demo`}
+            onLoad={() => setLoaded(true)}
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             className="h-full w-full border-0"
             allow="fullscreen"

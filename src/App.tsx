@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -54,7 +54,7 @@ const EXPERIENCE = [
   },
 ];
 
-function useTilt(strength = 6) {
+function useTilt(strength = 7) {
   const ref = useRef<HTMLDivElement | null>(null);
   const onMove = (e: MouseEvent<HTMLElement>) => {
     const el = ref.current;
@@ -62,13 +62,75 @@ function useTilt(strength = 6) {
     const rect = el.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    el.style.transform = `perspective(900px) rotateX(${(-y * strength).toFixed(2)}deg) rotateY(${(x * strength).toFixed(2)}deg) translateY(-4px)`;
+    el.style.transform = `perspective(900px) rotateX(${(-y * strength).toFixed(2)}deg) rotateY(${(x * strength).toFixed(2)}deg) translateY(-5px)`;
   };
   const onLeave = () => {
     const el = ref.current;
     if (el) el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
   };
   return { ref, onMove, onLeave };
+}
+
+function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.unobserve(el);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`reveal ${visible ? 'is-visible' : ''} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+function BoneImage({ src, alt, className }: { src: string; alt: string; className: string }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <div className="relative h-full w-full overflow-hidden">
+      {!loaded && <div className="bone absolute inset-0" />}
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onLoad={() => setLoaded(true)}
+        className={`${className} transition-opacity duration-500 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+      />
+    </div>
+  );
+}
+
+function Cube3D() {
+  return (
+    <div className="scene-3d" aria-hidden="true">
+      <div className="cube-3d">
+        <span className="cube-face front" />
+        <span className="cube-face back" />
+        <span className="cube-face right" />
+        <span className="cube-face left" />
+        <span className="cube-face top" />
+        <span className="cube-face bottom" />
+      </div>
+    </div>
+  );
 }
 
 function ProjectCard({
@@ -80,17 +142,17 @@ function ProjectCard({
   onSelect: () => void;
   onDemo: () => void;
 }) {
-  const tilt = useTilt(7);
+  const tilt = useTilt(8);
   const previewImg = project.screenshots?.[0]?.src;
   return (
     <div ref={tilt.ref} onMouseMove={tilt.onMove} onMouseLeave={tilt.onLeave} className="tilt-card h-full rounded-xl">
       <article
         onClick={onSelect}
-        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-[#e5e5e0] bg-white transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:bg-[#18181b] dark:hover:border-zinc-600"
+        className="flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-[#e5e5e0] bg-white transition-colors hover:border-blue-500/50 dark:border-zinc-800 dark:bg-[#18181b] dark:hover:border-blue-500/50"
       >
         {previewImg ? (
           <div className="h-44 w-full overflow-hidden border-b border-[#e5e5e0] bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900">
-            <img
+            <BoneImage
               src={previewImg}
               alt={`${project.title} preview`}
               className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
@@ -98,7 +160,10 @@ function ProjectCard({
           </div>
         ) : (
           <div className="flex h-44 w-full flex-col justify-between border-b border-[#e5e5e0] bg-gradient-to-br from-zinc-900 via-slate-900 to-zinc-800 p-5 text-white dark:border-zinc-800">
-            <span className="font-mono text-[11px] text-zinc-300">3D Web App · 6 Island Themes</span>
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] text-zinc-300">3D Web App · 6 Islands</span>
+              <Cube3D />
+            </div>
             <div>
               <div className="text-lg font-semibold">Floating Island Vault</div>
               <div className="mt-1 text-xs text-zinc-300">Tasks · Notes · Habits · Encrypted Safe</div>
@@ -149,19 +214,39 @@ function ProjectCard({
   );
 }
 
+function SkillCard({ group, items }: { group: string; items: string[] }) {
+  const tilt = useTilt(6);
+  return (
+    <div
+      ref={tilt.ref}
+      onMouseMove={tilt.onMove}
+      onMouseLeave={tilt.onLeave}
+      className="tilt-card rounded-xl border border-[#e5e5e0] bg-white p-5 hover:border-blue-500/40 dark:border-zinc-800 dark:bg-[#18181b] dark:hover:border-blue-500/40"
+    >
+      <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-white">{group}</h3>
+      <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function App() {
   const [dark, setDark] = useState(true);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [demoProject, setDemoProject] = useState<Project | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [avatarLoaded, setAvatarLoaded] = useState(false);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
 
-  const avatarTilt = useTilt(9);
+  const avatarTilt = useTilt(10);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
@@ -232,11 +317,14 @@ export function App() {
 
       <main id="top" className="mx-auto max-w-5xl px-4 sm:px-6">
         {/* Hero */}
-        <section className="fade-up grid grid-cols-1 items-center gap-8 border-b border-[#e5e5e0] py-12 sm:py-16 dark:border-zinc-800 md:grid-cols-12">
-          <div className="space-y-5 md:col-span-8">
-            <p className="font-mono text-xs text-blue-600 dark:text-blue-400">
-              BTech CSE (Sem 7) · Parul University, Gujarat
-            </p>
+        <section className="grid grid-cols-1 items-center gap-8 border-b border-[#e5e5e0] py-12 sm:py-16 dark:border-zinc-800 md:grid-cols-12">
+          <Reveal className="space-y-5 md:col-span-8">
+            <div className="flex items-center gap-3">
+              <Cube3D />
+              <p className="font-mono text-xs text-blue-600 dark:text-blue-400">
+                BTech CSE (Sem 7) · Parul University, Gujarat
+              </p>
+            </div>
             <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-zinc-950 dark:text-white sm:text-5xl">
               Hi, I&apos;m Aryan. I build web apps and desktop tools.
             </h1>
@@ -248,14 +336,14 @@ export function App() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
                 See my projects
               </a>
               <button
                 type="button"
                 onClick={() => setResumeOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:border-zinc-500 dark:border-zinc-700 dark:bg-[#18181b] dark:text-zinc-100 dark:hover:border-zinc-500"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-800 transition hover:-translate-y-0.5 hover:border-zinc-500 dark:border-zinc-700 dark:bg-[#18181b] dark:text-zinc-100 dark:hover:border-zinc-500"
               >
                 <FileText className="h-4 w-4" />
                 View resume
@@ -278,129 +366,136 @@ export function App() {
                 )}
               </button>
             </div>
-          </div>
+          </Reveal>
 
-          {/* 3D tilt avatar */}
-          <div className="flex md:col-span-4 md:justify-end">
+          {/* 3D tilt avatar with bone loader */}
+          <Reveal delay={100} className="flex md:col-span-4 md:justify-end">
             <div
               ref={avatarTilt.ref}
               onMouseMove={avatarTilt.onMove}
               onMouseLeave={avatarTilt.onLeave}
               className="tilt-card rounded-2xl border border-[#e5e5e0] bg-[#18181b] p-1 dark:border-zinc-800"
             >
-              <img
-                src="/avatar.jpg?v=aryan3d"
-                alt="Aryan Sawant avatar"
-                className="h-56 w-56 rounded-xl object-cover object-[50%_20%] sm:h-64 sm:w-64"
-              />
+              <div className="relative h-56 w-56 overflow-hidden rounded-xl sm:h-64 sm:w-64">
+                {!avatarLoaded && <div className="bone absolute inset-0" />}
+                <img
+                  src="/avatar.jpg?v=aryan3d"
+                  alt="Aryan Sawant avatar"
+                  onLoad={() => setAvatarLoaded(true)}
+                  className={`h-full w-full object-cover object-[50%_20%] transition-opacity duration-500 ${
+                    avatarLoaded ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* Projects */}
-        <section id="projects" className="fade-up border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
-          <div className="mb-8">
+        <section id="projects" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
+          <Reveal className="mb-8">
             <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Projects</h2>
             <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
               Interactive demos and snapshots from things I&apos;ve built.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {PORTFOLIO.projects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onSelect={() => setSelectedProject(project)}
-                onDemo={() => setDemoProject(project)}
-              />
+            {PORTFOLIO.projects.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 80} className="h-full">
+                <ProjectCard
+                  project={project}
+                  onSelect={() => setSelectedProject(project)}
+                  onDemo={() => setDemoProject(project)}
+                />
+              </Reveal>
             ))}
           </div>
         </section>
 
         {/* Skills */}
-        <section id="skills" className="fade-up border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
-          <h2 className="mb-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Skills</h2>
-          <p className="mb-7 text-sm text-zinc-600 dark:text-zinc-400">
-            Languages, frameworks, and CS fundamentals I use regularly.
-          </p>
+        <section id="skills" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
+          <Reveal>
+            <h2 className="mb-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Skills</h2>
+            <p className="mb-7 text-sm text-zinc-600 dark:text-zinc-400">
+              Languages, frameworks, and CS fundamentals I use regularly.
+            </p>
+          </Reveal>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {SKILLS.map((group) => (
-              <div
-                key={group.group}
-                className="rounded-xl border border-[#e5e5e0] bg-white p-5 transition hover:-translate-y-1 hover:border-zinc-400 dark:border-zinc-800 dark:bg-[#18181b] dark:hover:border-zinc-600"
-              >
-                <h3 className="mb-3 text-sm font-semibold text-zinc-900 dark:text-white">{group.group}</h3>
-                <ul className="space-y-1.5 text-sm text-zinc-600 dark:text-zinc-300">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+            {SKILLS.map((group, idx) => (
+              <Reveal key={group.group} delay={idx * 60}>
+                <SkillCard group={group.group} items={group.items} />
+              </Reveal>
             ))}
           </div>
         </section>
 
         {/* Experience & Education */}
-        <section id="experience" className="fade-up border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
-          <h2 className="mb-7 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
-            Experience &amp; Education
-          </h2>
+        <section id="experience" className="border-b border-[#e5e5e0] py-12 sm:py-14 dark:border-zinc-800">
+          <Reveal>
+            <h2 className="mb-7 text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">
+              Experience &amp; Education
+            </h2>
+          </Reveal>
 
-          <div className="divide-y divide-[#e5e5e0] rounded-xl border border-[#e5e5e0] bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#18181b]">
-            {EXPERIENCE.map((item) => (
-              <div key={`${item.year}-${item.title}`} className="grid grid-cols-1 gap-2 p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/40 md:grid-cols-12 md:gap-4">
-                <div className="font-mono text-xs font-medium text-blue-600 dark:text-blue-400 md:col-span-2">
-                  {item.year}
+          <Reveal delay={60}>
+            <div className="divide-y divide-[#e5e5e0] rounded-xl border border-[#e5e5e0] bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-[#18181b]">
+              {EXPERIENCE.map((item) => (
+                <div key={`${item.year}-${item.title}`} className="grid grid-cols-1 gap-2 p-5 transition-colors hover:bg-zinc-50 dark:hover:bg-zinc-800/40 md:grid-cols-12 md:gap-4">
+                  <div className="font-mono text-xs font-medium text-blue-600 dark:text-blue-400 md:col-span-2">
+                    {item.year}
+                  </div>
+                  <div className="md:col-span-4">
+                    <div className="text-sm font-semibold text-zinc-900 dark:text-white">{item.title}</div>
+                    <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{item.place}</div>
+                  </div>
+                  <div className="text-sm text-zinc-600 dark:text-zinc-300 md:col-span-4">{item.text}</div>
+                  <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400 md:col-span-2 md:text-right">
+                    {item.period}
+                  </div>
                 </div>
-                <div className="md:col-span-4">
-                  <div className="text-sm font-semibold text-zinc-900 dark:text-white">{item.title}</div>
-                  <div className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">{item.place}</div>
-                </div>
-                <div className="text-sm text-zinc-600 dark:text-zinc-300 md:col-span-4">{item.text}</div>
-                <div className="font-mono text-xs text-zinc-500 dark:text-zinc-400 md:col-span-2 md:text-right">
-                  {item.period}
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          </Reveal>
         </section>
 
         {/* Resume */}
-        <section className="fade-up border-b border-[#e5e5e0] py-10 dark:border-zinc-800">
-          <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#e5e5e0] bg-white p-6 dark:border-zinc-800 dark:bg-[#18181b] sm:flex-row sm:items-center">
-            <div>
-              <h2 className="text-lg font-semibold text-zinc-950 dark:text-white">Resume</h2>
-              <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                One-page CV covering education, internships, skills, and projects.
-              </p>
+        <section className="border-b border-[#e5e5e0] py-10 dark:border-zinc-800">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#e5e5e0] bg-white p-6 dark:border-zinc-800 dark:bg-[#18181b] sm:flex-row sm:items-center">
+              <div>
+                <h2 className="text-lg font-semibold text-zinc-950 dark:text-white">Resume</h2>
+                <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+                  One-page CV covering education, internships, skills, and projects.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                >
+                  <FileText className="h-4 w-4" />
+                  Open Resume
+                </button>
+                <a
+                  href="/resume.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:-translate-y-0.5 hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500"
+                >
+                  <Printer className="h-4 w-4" />
+                  Print / Save PDF
+                </a>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                onClick={() => setResumeOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-              >
-                <FileText className="h-4 w-4" />
-                Open Resume
-              </button>
-              <a
-                href="/resume.html"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-800 transition hover:border-zinc-500 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-zinc-500"
-              >
-                <Printer className="h-4 w-4" />
-                Print / Save PDF
-              </a>
-            </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* Contact */}
-        <section id="contact" className="fade-up grid grid-cols-1 gap-8 py-12 sm:py-14 md:grid-cols-12">
-          <div className="space-y-5 md:col-span-5">
+        <section id="contact" className="grid grid-cols-1 gap-8 py-12 sm:py-14 md:grid-cols-12">
+          <Reveal className="space-y-5 md:col-span-5">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white">Get in touch</h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -421,21 +516,10 @@ export function App() {
                   {PORTFOLIO.phone}
                 </a>
               </div>
-              <div className="pt-1">
-                <a
-                  href="https://github.com/aryansawant1012/aryan-sawant-portfolio"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
-                >
-                  GitHub Repository
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="md:col-span-7">
+          <Reveal delay={80} className="md:col-span-7">
             <div className="rounded-xl border border-[#e5e5e0] bg-white p-6 dark:border-zinc-800 dark:bg-[#18181b]">
               {sent ? (
                 <div className="space-y-3 py-6 text-center">
@@ -506,14 +590,14 @@ export function App() {
                   </label>
                   <button
                     type="submit"
-                    className="rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
+                    className="rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
                   >
                     Send Message
                   </button>
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 
